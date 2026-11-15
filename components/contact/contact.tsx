@@ -20,7 +20,7 @@ export function Contact({ stop }: { stop: number }) {
     >
       <div className="shell relative">
         <p className="kicker">
-          <span aria-hidden className="station" />¶ <b>{stop}</b> · next step
+          <span aria-hidden className="station" />¶ <b>{String(stop).padStart(2, "0")}</b> · next step
         </p>
         <h2 id="contact-title" className="reveal mt-8 max-w-[14ch] font-display text-display font-[430]">
           Have something <em>worth building?</em>

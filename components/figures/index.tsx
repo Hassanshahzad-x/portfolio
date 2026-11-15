@@ -21,7 +21,7 @@ export function ProjectFigure({ slug, n }: { slug: string; n: number }) {
           <li key={s.title} className="flex gap-3">
             <span
               aria-hidden
-              className="mt-0.5 grid size-5 shrink-0 place-items-center rounded-full bg-accent font-mono text-[0.6875rem] font-semibold text-white dark:text-black"
+              className="mt-0.5 grid size-5 shrink-0 place-items-center rounded-full bg-accent-ink font-mono text-[0.6875rem] font-semibold text-white dark:text-black"
             >
               {i + 1}
             </span>

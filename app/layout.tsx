@@ -45,7 +45,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#050505",
+  themeColor: "#f7f6f3",
 };
 
 const personJsonLd = {
@@ -65,10 +65,10 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en" className={`${geistSans.variable} ${geistMono.variable} ${fraunces.variable} antialiased`} suppressHydrationWarning>
       <head>
-        {/* Apply the saved theme before first paint. No saved choice: dark, the default. */}
+        {/* Apply the theme before first paint: the saved choice, else the OS setting. Browser bar colour follows. */}
         <script
           dangerouslySetInnerHTML={{
-            __html: `try{var t=localStorage.getItem("theme");if(t==="light")document.documentElement.dataset.theme=t}catch(e){}`,
+            __html: `try{var t=localStorage.getItem("theme")||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");if(t==="dark"){document.documentElement.dataset.theme=t;document.querySelector('meta[name="theme-color"]').content="#050505"}}catch(e){}`,
           }}
         />
       </head>

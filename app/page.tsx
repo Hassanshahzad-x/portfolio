@@ -1,13 +1,12 @@
 import { Hero } from "@/components/hero/hero";
 import { About } from "@/components/about/about";
-import { FIRST_STOP, SelectedWork } from "@/components/projects/selected-work";
+import { FIRST_STOP, SelectedWork, WORK_STOPS } from "@/components/projects/selected-work";
 import { Capabilities } from "@/components/capabilities/capabilities";
 import { Experience } from "@/components/experience/experience";
 import { Contact } from "@/components/contact/contact";
-import { allProjects } from "@/lib/content";
 
-// The homepage is one numbered trace: the start, who, nine projects, how I build, the path, next step.
-const after = FIRST_STOP + allProjects.length;
+// The homepage is one numbered trace: the start, who, the projects, how I build, the path, next step.
+const after = FIRST_STOP + WORK_STOPS;
 
 export default function Home() {
   return (

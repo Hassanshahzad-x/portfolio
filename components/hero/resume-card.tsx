@@ -1,22 +1,21 @@
-import { ArrowUpRight } from "@phosphor-icons/react/ssr";
+import { EnvelopeSimple, GithubLogo, LinkedinLogo, MapPin } from "@phosphor-icons/react/ssr";
 import { site } from "@/lib/content";
 
 // Words from the hero lead, typed and erased in turn by CSS (.tw-word). No JS.
-const words = ["RAG systems", "voice systems", "payments", "integrations"];
-const stack = ["FastAPI", "Next.js", "Qdrant", "PostgreSQL", "Stripe", "Claude"];
+const words = ["RAG grounded in real sources", "voice AI with cloned voices", "Stripe payments and refunds", "CRM and booking integrations"];
 const rows = [
-  { k: "email", v: site.email, href: `mailto:${site.email}` },
-  { k: "github", v: site.links.github.replace("https://", ""), href: site.links.github },
-  { k: "linkedin", v: "in/hassanshahzad-x", href: site.links.linkedin },
-  { k: "base", v: site.location },
+  { k: "email", Icon: EnvelopeSimple, v: site.email, href: `mailto:${site.email}` },
+  { k: "github", Icon: GithubLogo, v: site.links.github.replace("https://", ""), href: site.links.github },
+  { k: "linkedin", Icon: LinkedinLogo, v: "in/hassanshahzad-x", href: site.links.linkedin },
+  { k: "base", Icon: MapPin, v: site.location },
 ];
 
 export function ResumeCard() {
   return (
-    <div className="group relative mx-auto w-full max-w-[26rem] lg:mr-0">
+    <div className="group relative mx-auto w-full max-w-[34rem] lg:mr-0">
       <article
         aria-label="Résumé card"
-        className="plate relative -rotate-2 p-6 transition-transform duration-(--dur-slow) ease-(--ease-out) group-focus-within:rotate-0 group-hover:rotate-0 sm:p-7"
+        className="plate @container relative -rotate-2 p-7 transition-transform duration-(--dur-slow) ease-(--ease-out) group-focus-within:rotate-0 group-hover:rotate-0 sm:p-10"
       >
         {/* Paperclip */}
         <svg
@@ -31,16 +30,12 @@ export function ResumeCard() {
           <path d="M8 22V10a4 4 0 0 1 8 0v36a7 7 0 0 1-14 0V16" />
         </svg>
 
-        <p className="flex items-center gap-2 font-mono text-[0.6875rem] tracking-[0.06em] text-fg-3 uppercase">
-          <span className="pulse relative size-2 rounded-full bg-success" />
-          currently · Softpers
+        {/* Sized to the card so the title stays on one line. */}
+        <p className="font-display text-[min(2.25rem,7.6cqi)] leading-[1.1] whitespace-nowrap font-medium tracking-[-0.015em]">
+          AI full-stack <em>engineer.</em>
         </p>
 
-        <p className="mt-5 font-display text-[2rem] leading-[1.05] font-medium tracking-[-0.015em]">
-          Forward-deployed <em>engineer.</em>
-        </p>
-
-        <p className="mt-4 font-mono text-[0.8125rem] text-fg-2" aria-label={`I build ${words.join(", ")}`}>
+        <p className="mt-5 font-mono text-[0.875rem] text-fg-2" aria-label={`I build ${words.join(", ")}`}>
           <span aria-hidden>
             <span className="text-accent-ink">&gt;</span> I build{" "}
             {words.map((w, k) => (
@@ -55,10 +50,13 @@ export function ResumeCard() {
           </span>
         </p>
 
-        <dl className="mt-6 grid grid-cols-[4.5rem_1fr] gap-y-2 border-t border-line pt-5 font-mono text-[0.75rem]">
+        <dl className="mt-7 grid grid-cols-[1.75rem_1fr] items-center gap-y-3 border-t border-line pt-6 font-mono text-[0.8125rem]">
           {rows.map((r) => (
             <div key={r.k} className="contents">
-              <dt className="text-fg-3">{r.k}</dt>
+              <dt className="text-fg-3">
+                <r.Icon size={18} aria-hidden />
+                <span className="sr-only">{r.k}</span>
+              </dt>
               <dd className="truncate">
                 {r.href ? (
                   <a href={r.href} className="link-draw" {...(r.href.startsWith("http") ? { target: "_blank", rel: "noreferrer" } : {})}>
@@ -71,22 +69,6 @@ export function ResumeCard() {
             </div>
           ))}
         </dl>
-
-        <ul className="mt-5 flex flex-wrap gap-1.5" aria-label="Stack">
-          {stack.map((s) => (
-            <li key={s} className="rounded-full border border-line px-2.5 py-0.5 font-mono text-[0.6875rem] text-fg-2">
-              {s}
-            </li>
-          ))}
-        </ul>
-
-        <a
-          href={site.links.resume}
-          className="group/r mt-6 flex items-center justify-between border-t border-line pt-4 font-mono text-[0.75rem] text-fg-2 hover:text-fg"
-        >
-          résumé · PDF
-          <ArrowUpRight size={14} aria-hidden className="text-accent-ink transition-transform group-hover/r:translate-x-0.5 group-hover/r:-translate-y-0.5" />
-        </a>
       </article>
     </div>
   );

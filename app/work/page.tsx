@@ -12,7 +12,7 @@ export default function Work() {
   return (
     <div className="shell pt-10 pb-24 md:pt-16 md:pb-32">
       <p className="kicker">
-        ¶ <b>index</b> · every project, each with a case file
+        ¶ <b>index</b> · every project, each with a case study
       </p>
       <h1 className="enter mt-5 font-display text-display font-[430]">
         Projects<span className="text-accent">.</span>

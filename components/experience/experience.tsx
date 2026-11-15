@@ -9,7 +9,7 @@ const host = (url: string) => new URL(url).host.replace(/^www\./, "");
 // Newest first. One role per row, logos sit on a vertical rail.
 export function Experience({ stop }: { stop: number }) {
   return (
-    <section aria-labelledby="exp-title" data-stop={stop} data-label="the path" className="relative section-y">
+    <section id="experience" aria-labelledby="exp-title" data-stop={stop} data-label="the path" className="relative section-y">
       <Thread />
       <div className="shell relative">
         <Kicker n={stop} label="the path" />

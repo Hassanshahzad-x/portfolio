@@ -56,7 +56,7 @@ export default async function CaseStudy({ params }: PageProps<"/work/[slug]">) {
           All projects
         </Link>
         <p className="kicker mt-10">
-          case file · <b>{String(n).padStart(2, "0")}</b> · {p.context}
+          case study · <b>{String(n).padStart(2, "0")}</b> · {p.context}
         </p>
         <h1 className="enter mt-5 font-display text-display font-[430]" style={{ "--i": 1 } as React.CSSProperties}>
           {p.name}
