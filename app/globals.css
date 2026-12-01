@@ -421,7 +421,8 @@ p {
 }
 
 /* Per-node palette, derived from one mid-tone hue: pastel on paper by day, the same hue muted on black by night. */
-.wf-node {
+.wf-node,
+.wf-hue {
   --tint: light-dark(color-mix(in oklab, var(--hue) 15%, #fffdf9), color-mix(in oklab, var(--hue) 12%, #151515));
   --t2: light-dark(color-mix(in oklab, var(--hue) 34%, #fffdf9), color-mix(in oklab, var(--hue) 30%, #181818));
   --mid: light-dark(color-mix(in oklab, var(--hue) 66%, #fffdf9), color-mix(in oklab, var(--hue) 60%, #1c1c1c));
@@ -782,7 +783,7 @@ p {
   .wf-art .wf-tick {
     stroke-dasharray: 14;
   }
-  :is(.wf-node:has(> .wf-card:is(:hover, :focus-visible)), .wf-node:has(:popover-open)) .wf-art {
+  :is(.wf-node:has(> .wf-card:is(:hover, :focus-visible)), .wf-node:has(:popover-open), .cs-live) .wf-art {
     & .wf-wave path { animation: wf-wave 0.45s ease-in-out infinite alternate; }
     & .wf-pulse { animation: wf-pulse 1.2s ease-in-out infinite; }
     & .wf-float { animation: wf-float 0.9s ease-in-out infinite alternate; }
@@ -794,4 +795,70 @@ p {
     & .wf-pop { animation: wf-pop 0.5s var(--ease-out) both; }
     & .wf-flowdash .d { animation: wf-dash 0.9s linear infinite; }
   }
+}
+
+/* ---------- Case study (components/case-study) ---------- */
+
+/* Walkthrough: the active step's illustration settles in when the step changes. */
+@media (prefers-reduced-motion: no-preference) {
+  .cs-well {
+    animation: rise var(--dur-med) var(--ease-out) both;
+  }
+}
+
+/* Architecture board. Shapes are drawn with theme tokens so the SVG follows light and dark. */
+.cs-arch text {
+  font-family: var(--font-sans);
+}
+.cs-col {
+  fill: light-dark(rgb(28 25 23 / 0.025), rgb(255 255 255 / 0.025));
+  stroke: var(--line);
+  stroke-dasharray: 4 4;
+}
+.cs-col-label {
+  font: 500 11px var(--font-mono);
+  letter-spacing: 0.08em;
+  fill: var(--fg-3);
+}
+.cs-node {
+  fill: var(--raised);
+  stroke: var(--line-strong);
+}
+.cs-accent {
+  stroke: var(--accent);
+  stroke-width: 1.5;
+}
+.cs-node-label {
+  font-size: 15px;
+  font-weight: 600;
+  fill: var(--fg);
+}
+.cs-node-sub {
+  font: 12px var(--font-mono);
+  fill: var(--fg-3);
+}
+.cs-edge {
+  fill: none;
+  stroke: var(--fg-3);
+  stroke-width: 1.5;
+  stroke-linejoin: round;
+}
+.cs-dashed {
+  stroke-dasharray: 5 4;
+}
+.cs-head {
+  fill: none;
+  stroke: var(--fg-3);
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.cs-badge {
+  fill: var(--accent-ink);
+  stroke: var(--raised);
+  stroke-width: 3;
+}
+.cs-badge-n {
+  font: 600 11px var(--font-mono);
+  fill: light-dark(#fff, #000);
 }

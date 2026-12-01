@@ -15,7 +15,7 @@ const CW = 156;
 const CH = 138;
 
 // Mid-tone base per hue; globals.css derives the pastel tint, fills and ink from it per theme.
-const hues: Record<Hue, string> = {
+export const hues: Record<Hue, string> = {
   lavender: "#a78bfa",
   blue: "#7aa7f0",
   mint: "#6fcf9f",
